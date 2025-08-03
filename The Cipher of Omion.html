@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>The Cipher of Omion</title>
+  <script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=ZtX4oi9NT-xoZNw0dEJnXx7GXyNEKSJkeKMDoB3gAPz-dczMJ7RM6QPfrj2WOk5v5Ks223op_J3Mppzpc2_8lqKtz85bYOJPNr-FNuAwZWg6dYQNRk_XSeVO4O3uNGI1W7oHSS5OVkOIT9bOgXK_4Q6FcLSiMXkUJbuujrTK7nbuYHJ8IYBNNzH3qcJipu38ClW73Ze7rB3yxbd7MGaYZfHOTKpGzzaVvnoqjsOLIH5ztUGL-vTx_lzBSSl38kDNDS5Mso-mQhwKTvgY6tqVx0tOg5S_sh5S0l3sKItdK4M" charset="UTF-8"></script>
+  <style>
+    body { font-family: sans-serif; padding: 20px; background: #111; color: #0f0; }
+    textarea { width: 100%; height: 100px; font-family: monospace; margin-bottom: 10px; }
+    button { padding: 10px 20px; font-size: 16px; margin: 5px; }
+  </style>
+  <script>
+    // Определяем язык Windows (браузера)
+    const userLang = navigator.language || navigator.userLanguage;
+
+    // Функция для установки названия игры в зависимости от языка
+    function setTitleByLanguage(lang) {
+      // Здесь можно расширить словарь под другие языки
+      const titles = {
+        'ru': 'Омионский Шифратор',
+        'en': 'The Cipher of Omion',
+        'ja': 'オミオン暗号化ツール',
+        'de': 'Der Omion-Chiffre',
+        'fr': 'Le Chiffre d\'Omion',
+        'es': 'El Cifrado de Omion',
+        'zh': '奥米恩密码器',
+        // Добавьте свои языки по необходимости
+      };
+      // Берём первые 2 буквы языка (например, 'ru' из 'ru-RU')
+      const shortLang = lang.toLowerCase().slice(0, 2);
+      return titles[shortLang] || titles['en'];
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.title = setTitleByLanguage(userLang);
+    });
+  </script>
+</head>
+<body>
+  <h2>🔒 Омионский шифратор</h2>
+  <textarea id="inputText" placeholder="Введите текст..."></textarea>
+  <br>
+  <button onclick="encrypt()">Зашифровать</button>
+  <button onclick="decrypt()">Расшифровать</button>
+  <textarea id="outputText" placeholder="Результат..."></textarea>
+
+  <script>
+    const base = {
+      'а': ['҂', '҈', 'Ҋ'], 'б': ['Җ', 'Ҙ'],
+      'в': ['Ӄ', 'Ҩ'], 'г': ['Ӕ', 'Ԓ'],
+      'д': ['Ҝ', 'Ҟ'], 'е': ['Ԅ', 'Ӭ'],
+      'ё': ['Ԇ'], 'ж': ['ҖҖ'], 'з': ['ҘҘ'],
+      'и': ['Ӏ', 'Ԉ'], 'й': ['Ӏ҉'],
+      'к': ['ҜҜ'], 'л': ['Ԡ', 'Ҧ'], 'м': ['Ԙ'],
+      'н': ['Ҥ', 'ҥ'], 'о': ['Ӧ', 'ӧ'],
+      'п': ['ҦҦ'], 'р': ['ҨҨ'], 'с': ['Ҫ', 'ҫ'],
+      'т': ['Ҭ', 'ҭ'], 'у': ['Ү'], 'ф': ['Ҏ'],
+      'х': ['Ӿ'], 'ц': ['Ҵ'], 'ч': ['Ҷ'], 'ш': ['Ӌ'],
+      'щ': ['Ӵ'], 'ъ': ['Ӻ'], 'ы': ['ӹ'], 'ь': ['ӻ'],
+      'э': ['ӭ'], 'ю': ['ӳ'], 'я': ['ӱ'],
+      'a': ['Ɐ'], 'b': ['฿'], 'c': ['ↄ'], 'd': ['Ð'], 'e': ['∈'], 'f': ['ϝ'],
+      'g': ['Ǥ'], 'h': ['Ⱨ'], 'i': ['∊'], 'j': ['ϳ'], 'k': ['Ҡ'], 'l': ['↳'],
+      'm': ['Ɱ'], 'n': ['и'], 'o': ['⊚'], 'p': ['ҏ'], 'q': ['զ'],
+      'r': ['я'], 's': ['ʂ'], 't': ['†'], 'u': ['ʉ'], 'v': ['∇'],
+      'w': ['ω'], 'x': ['✕'], 'y': ['ϒ'], 'z': ['ƶ'],
+      '0': ['∅'], '1': ['¹'], '2': ['²'], '3': ['³'],
+      '4': ['⁴'], '5': ['⁵'], '6': ['⁶'], '7': ['⁷'],
+      '8': ['⁸'], '9': ['⁹'],
+      '_': ['J'],
+      '(': ['+'],
+      ')': ['-'],
+      '.': ['₪'], ',': ['₪₪'], '!': ['₪₪₪'], '?': ['₪₪₪₪'], ' ': ['|']
+    };
+
+    function getRandomSymbol(array) {
+      return array[Math.floor(Math.random() * array.length)];
+    }
+
+    function encrypt() {
+      const text = document.getElementById('inputText').value.toLowerCase();
+      let result = '';
+      for (let char of text) {
+        if (base[char]) {
+          result += getRandomSymbol(base[char]) + '※';
+        } else {
+          result += char + '※'; // если символ неизвестен — оставить
+        }
+      }
+      document.getElementById('outputText').value = result;
+    }
+
+    function decrypt() {
+      const encoded = document.getElementById('inputText').value.split('※');
+      let result = '';
+      for (let code of encoded) {
+        let found = false;
+        for (let key in base) {
+          if (base[key].includes(code)) {
+            result += key;
+            found = true;
+            break;
+          }
+        }
+        if (!found) {
+          if (code === '|') result += ' ';
+        }
+      }
+      document.getElementById('outputText').value = result;
+    }
+  </script>
+</body>
+</html>
